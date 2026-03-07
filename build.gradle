@@ -1,3 +1,37 @@
+plugins {
+    id 'application'
+    id 'distribution'
+}
+
+version = '0.1.0'
+mainClassName = 'com.minehorizons.desktop.DesktopLauncher' // adjust package
+
+// include runtime jars (core + deps) into lib/
+distributions {
+    main {
+        contents {
+            into('lib') {
+                from { configurations.runtimeClasspath }
+            }
+            into('assets') {
+                from rootProject.file('assets')
+            }
+            into('bin') {
+                // optional: include README, start scripts, licenses
+                from rootProject.file('README.md')
+            }
+        }
+    }
+}
+
+// make tar.gz instead of plain tar
+plugins.withType(DistributionPlugin) {
+    distTar {
+        compression = Compression.GZIP
+        extension = 'tar.gz'
+    }
+}
+
 buildscript {
   repositories { mavenCentral() }
   dependencies { classpath "com.badlogicgames.gdx:gdx-setup:1.12.0" }
