@@ -1,6 +1,13 @@
 # Compiled class file
 *.class
 
+# Gradle autogen file
+/build/
+/.gradle/
+*.log
+*.class
+*.iml
+
 # Log file
 *.log
 
